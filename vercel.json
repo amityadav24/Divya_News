@@ -1,0 +1,10 @@
+{
+  "routes": [
+    {
+      "src": "/admin/(.*)",
+      "headers": {
+        "x-vercel-protection": "true"
+      }
+    }
+  ]
+}

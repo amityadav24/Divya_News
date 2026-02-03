@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Panel - Divya News</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1E3A8A 0%, #0F172A 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .admin-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, #DC143C 0%, #B8112E 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .admin-header h1 {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .admin-header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .admin-body {
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #1F2937;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid #E5E7EB;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: 0.15s ease-in-out;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #1E3A8A;
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.875rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: 0.15s ease-in-out;
+        }
+
+        .btn-primary {
+            background: #DC143C;
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #B8112E;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary {
+            background: #1E3A8A;
+            color: white;
+            margin-top: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background: #0F172A;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-success {
+            background: #D1FAE5;
+            color: #065F46;
+            border: 1px solid #6EE7B7;
+        }
+
+        .alert-error {
+            background: #FEE2E2;
+            color: #991B1B;
+            border: 1px solid #FCA5A5;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .logout-btn {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            margin-top: 1rem;
+        }
+
+        .logout-btn:hover {
+            background: white;
+            color: #DC143C;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="admin-card">
+            <!-- Login Screen -->
+            <div id="loginScreen">
+                <div class="admin-header">
+                    <h1><i class="fas fa-lock"></i> Admin Login</h1>
+                    <p>Divya News Admin Panel</p>
+                </div>
+                <div class="admin-body">
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" required placeholder="Enter admin password">
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Admin Panel -->
+            <div id="adminPanel" class="hidden">
+                <div class="admin-header">
+                    <h1><i class="fas fa-newspaper"></i> Publish News</h1>
+                    <p>Add new articles to Divya News</p>
+                    <button class="logout-btn" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+                <div class="admin-body">
+                    <form id="newsForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="titleNe">Title (Nepali) *</label>
+                                <input type="text" id="titleNe" required placeholder="नेपालीमा शीर्षक">
+                            </div>
+                            <div class="form-group">
+                                <label for="titleEn">Title (English) *</label>
+                                <input type="text" id="titleEn" required placeholder="Title in English">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="descriptionNe">Description (Nepali) *</label>
+                            <textarea id="descriptionNe" required placeholder="नेपालीमा विवरण"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="descriptionEn">Description (English) *</label>
+                            <textarea id="descriptionEn" required placeholder="Description in English"></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="category">Category *</label>
+                                <select id="category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="politics">Politics / राजनीति</option>
+                                    <option value="society">Society / समाज</option>
+                                    <option value="business">Business / व्यापार</option>
+                                    <option value="sports">Sports / खेलकुद</option>
+                                    <option value="technology">Technology / प्रविधि</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="featured">Featured News?</label>
+                                <select id="featured">
+                                    <option value="false">No</option>
+                                    <option value="true">Yes</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="image">Image URL *</label>
+                            <input type="url" id="image" required placeholder="https://example.com/image.jpg">
+                            <small style="color: #6B7280; font-size: 0.875rem;">Enter the full URL of the news
+                                image</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="video">Video URL (Optional)</label>
+                            <input type="url" id="video" placeholder="https://youtube.com/embed/...">
+                            <small style="color: #6B7280; font-size: 0.875rem;">YouTube embed URL (optional)</small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Publish News
+                        </button>
+                    </form>
+
+                    <a href="../index.html" class="btn btn-secondary"
+                        style="display: inline-block; text-align: center; text-decoration: none;">
+                        <i class="fas fa-home"></i> Back to Website
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+
+</html>
